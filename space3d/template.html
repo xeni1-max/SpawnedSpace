@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e17">
+<meta name="description" content="Move between two linked three-dimensional spaces. Explore fixed marks, holograms and the viewing window in first person.">
+<title>Spawned Space · 3D</title>
+<style>/* styles */</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <circle cx="20" cy="20" r="15.2"/>
+      <ellipse cx="20" cy="20" rx="8" ry="15.2" transform="rotate(37 20 20)"/>
+      <ellipse cx="20" cy="20" rx="19.8" ry="7.4" transform="rotate(-29 20 20)"/>
+      <circle cx="34.9" cy="7.9" r="2.4" fill="currentColor" stroke="none"/>
+    </svg>
+    <h1>Spawned Space</h1><span class="badge">3D</span>
+  </div>
+  <div class="status"><span class="light"></span><span id="status">Active</span><time id="clock">00:00.0</time></div>
+  <div class="actions">
+    <button id="demo" class="plain"><i data-icon="CirclePlay"></i><span>Run demo</span></button>
+    <b class="line"></b>
+    <button id="pause" title="Pause time (P)" aria-label="Pause time"><i data-icon="Pause"></i><i data-icon="Play"></i><span>Pause</span></button>
+    <button id="spawn" class="primary" title="Re-spawn at the fixed origin"><i data-icon="RefreshCw"></i><span>Re-spawn</span></button>
+    <button id="end" title="End space and return to the spawn point" aria-label="End space"><i data-icon="Power"></i><span>End space</span></button>
+    <b class="line"></b>
+    <button class="square plain" id="reset" title="Reset all positions and settings" aria-label="Reset all"><i data-icon="RotateCcw"></i></button>
+    <button class="square plain" id="help" title="Controls and rules (?)" aria-label="Help"><i data-icon="CircleHelp"></i></button>
+  </div>
+</header>
+<main>
+  <div class="scene">
+    <section id="stage" tabindex="0" aria-label="Interactive 3D simulation. Drag to orbit, right-drag to aim, and use WASD to move the selected character.">
+      <canvas id="world"></canvas>
+      <canvas id="overlay"></canvas>
+      <div class="viewbar">
+        <nav aria-label="Camera view">
+          <button data-view="inner" aria-pressed="true"><i data-icon="Orbit"></i><span>Spawned<span class="long"> space</span></span></button>
+          <button data-view="outer"><i data-icon="Box"></i><span>Outer<span class="long"> space</span></span></button>
+          <button data-view="split" title="Linked views"><i data-icon="Columns2"></i><span>Split<span class="long"> view</span></span></button>
+          <button data-view="first" aria-label="First person" title="First person (V)"><i data-icon="Eye"></i><span>First person</span></button>
+        </nav>
+        <div class="tools">
+          <button class="glass square" id="fit" title="Reset camera (F)" aria-label="Reset camera"><i data-icon="Scan"></i></button>
+          <button class="glass square" id="expand" title="Expand viewport" aria-label="Expand viewport"><i data-icon="Maximize"></i><i data-icon="Minimize"></i></button>
+          <button class="glass square" id="open-panel" title="Show inspector" aria-label="Show inspector"><i data-icon="PanelRightOpen"></i></button>
+        </div>
+      </div>
+      <div id="split" hidden><span>Outer space</span><span>Spawned space</span></div>
+      <div class="zoom glass">
+        <button class="square" id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="Plus"></i></button>
+        <button class="square" id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="Minus"></i></button>
+      </div>
+      <div class="legend">
+        <span><i class="ball self"></i>You</span><span><i class="ball enemy"></i>Enemy</span>
+        <span><i data-icon="Box"></i>Object</span><span id="key-ghost"><i class="ghost"></i>Hologram</span>
+      </div>
+      <div id="pov" hidden><i data-icon="Eye"></i><span></span></div>
+      <div id="touch-move" aria-label="Movement joystick"><span></span></div>
+      <div id="touch-alt">
+        <button id="ascend" aria-label="Ascend"><i data-icon="ChevronUp"></i></button>
+        <button id="descend" aria-label="Descend"><i data-icon="ChevronDown"></i></button>
+      </div>
+      <div id="first-hint" hidden><span>Click to look around</span><kbd>Esc</kbd> Release mouse</div>
+      <div id="toast" role="status"></div>
+      <div id="unsupported" hidden><h2>3D graphics unavailable</h2>Enable WebGL 2 and hardware acceleration in your browser and reload this file.</div>
+    </section>
+    <footer>
+      <div class="keyhint"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Move</div>
+      <div class="keyhint"><span><kbd>Q</kbd><kbd>E</kbd></span> Down / up</div>
+      <div class="keyhint" id="orbit-hint"><i data-icon="MousePointer2"></i> Drag to orbit</div>
+      <div class="keyhint" id="aim-hint"><i data-icon="Mouse"></i> Right-drag to aim</div>
+      <button class="plain" id="controls"><i data-icon="Keyboard"></i> Controls</button>
+    </footer>
+  </div>
+  <aside id="panel" aria-label="Inspector">
+    <div class="panel-head"><i data-icon="SlidersHorizontal"></i><h2>Inspector</h2><button class="square plain" id="close-panel" title="Hide inspector" aria-label="Hide inspector"><i data-icon="PanelRightClose"></i></button></div>
+    <div class="scroll">
+      <section class="settings">
+        <label id="entity-caption" for="entity" class="caption">Selected entity</label>
+        <div class="entity-row">
+          <div class="picker">
+            <i id="chosen-dot" class="ball self"></i><select id="entity" aria-label="Selected entity"></select><i data-icon="ChevronDown"></i>
+          </div>
+          <button class="square" id="add" title="Add object" aria-label="Add object"><i data-icon="Plus"></i></button>
+          <button class="square" id="remove" hidden title="Remove selected object" aria-label="Remove selected object"><i data-icon="Trash2"></i></button>
+        </div>
+        <div class="row position"><span>Position</span><span id="coord-label">Spawned · m</span></div>
+        <div class="inputs">
+          <label class="x">X<input id="x" type="number" step="0.1" min="-10000" max="10000" aria-label="X in meters"></label>
+          <label class="y">Y<input id="y" type="number" step="0.1" min="-10000" max="10000" aria-label="Y in meters"></label>
+          <label class="z">Z<input id="z" type="number" step="0.1" min="-10000" max="10000" aria-label="Z in meters"></label>
+        </div>
+        <div id="touch-row" hidden>
+          <div class="picker"><i data-icon="Magnet"></i><select id="contact" aria-label="Move into contact"></select><i data-icon="ChevronDown"></i></div>
+          <p>Or drag a sphere onto a cube to match its height.</p>
+        </div>
+      </section>
+      <section class="settings">
+        <h3><i data-icon="Activity"></i>Live readout</h3>
+        <div id="metrics"></div>
+      </section>
+      <section class="settings" id="layers">
+        <h3><i data-icon="Layers"></i>Display</h3>
+        <label class="row">Entity labels<input type="checkbox" role="switch" id="labels" checked></label>
+        <label class="row">Geometry guides<input type="checkbox" role="switch" id="guides" checked></label>
+        <label class="row">Warped grid<input type="checkbox" role="switch" id="warp" checked></label>
+        <label class="row">Location hologram<input type="checkbox" role="switch" id="hologram" checked></label>
+        <div class="picker"><i data-icon="ScanLine"></i><select id="frame" aria-label="Hologram reference frame"></select><i data-icon="ChevronDown"></i></div>
+      </section>
+      <section class="settings" id="sight" hidden>
+        <h3><i data-icon="Crosshair"></i>Look at<button class="plain" id="cycle" title="Face the next character">Next <kbd>F</kbd></button></h3>
+        <div id="range-head" hidden><span>Enemy</span><span>From spawn</span><span>From you</span></div>
+        <div id="targets"></div>
+        <p id="sight-note"></p>
+      </section>
+      <section class="settings" id="direction">
+        <h3><i data-icon="ScanEye"></i>Viewing direction</h3>
+        <label class="range">Azimuth<input type="range" id="azimuth" min="0" max="360"><output for="azimuth" id="az"></output></label>
+        <label class="range">Elevation<input type="range" id="elevation" min="-89" max="89"><output for="elevation" id="el"></output></label>
+      </section>
+    </div>
+    <button id="guide" class="plain"><i data-icon="BookOpen"></i> How it works <i data-icon="ArrowUpRight"></i></button>
+  </aside>
+</main>
+<dialog id="info" aria-labelledby="info-title">
+  <div class="dialog-head"><h2 id="info-title">Inside Spawned Space</h2><button class="plain square" id="dismiss" aria-label="Close help"><i data-icon="X"></i></button></div>
+  <div class="manual">
+    <p>You're the mint sphere. Try moving with <b>WASD</b> or run the demo to watch an enemy turn transparent as it comes within 25 m of you.</p>
+    <h3>Controls</h3>
+    <dl>
+      <dt>Click · 0 · 1–5</dt><dd>Pick a body, return to yourself, or select an enemy.</dd>
+      <dt>WASD · Q / E</dt><dd>In first person, W and S follow your gaze, including its elevation. A and D strafe. Q and E move straight down and up. Hold Shift to go faster.</dd>
+      <dt>Arrows · PgUp / PgDn</dt><dd>Nudge along X, Y or Z by 1 m. Hold Shift for 5 m.</dd>
+      <dt>Drag a body</dt><dd>Drag horizontally or Shift-drag for height. Drop an enemy on a cube in either map to snap them together in all three axes. You can also select the enemy and use <b>Touch object</b>. The orange ring shows the mark timer.</dd>
+      <dt>Drag empty space</dt><dd>Orbit. Scroll or pinch to zoom. Middle-drag to pan. Press F to reset the camera.</dd>
+      <dt>Right-drag</dt><dd>Turn the viewing window. The two direction sliders also work on touchscreens.</dd>
+      <dt>V · First person</dt><dd>Look through the selected character’s eyes. Use 0 for yourself and 1–5 for enemies, even in first person. Move the mouse to look, or drag on touchscreens. Esc releases the pointer. V returns to the map.</dd>
+      <dt>F · Look at</dt><dd>In first person, face the next character. You can also pick a name under Look at in the inspector.</dd>
+      <dt>P · Pause</dt><dd>Freeze time and the demo. You can still edit positions.</dd>
+    </dl>
+    <h3>Two spaces, one origin</h3>
+    <p>Spawning fixes your world position <b>a</b> and puts you at the center <b>b</b> of a 25 m sphere. Only you enter. Cross its surface in any direction or end the space to return to <b>a</b>. You can then move the world character to choose another origin. Re-spawning while active keeps <b>a</b>, centers you again and resets time and marks.</p>
+    <p>In Split view the same bodies appear in both frames. Edit either representation. X and Y follow the 2D map, with Z for height. Distances use all three axes. The rocky surface stays fixed. You can fly above or below it. The model uses points without terrain collisions, with coordinates limited to ±10,000 m.</p>
+    <h3>The viewing window</h3>
+    <p>The bright mint rim spans 24° at the center. A second rim follows your gaze to the boundary. In first person, it shows the view through the first rim, rendered from the fixed outer origin <b>a</b>. Moving changes how large the opening looks. Turn to see another direction. The rest of the wall blocks the world.</p>
+    <p>When a character is <b>less than 25 m from you</b> in your frame, you see a translucent projection inside the sphere. It stays visible beside the opening when you turn. At 25 m or farther, you can see that character only through the window. Enemies stay outside and have a normal world view. Each marked enemy sees you from its own frame at <b>Bᵢ + s</b>. In map views, guides reveal unmarked objects outside the window and the gold line shows how a straight line at x − aₓ = 10 m curves around the sphere.</p>
+    <p>In <b>Look at</b>, <b>From spawn</b> is the world distance to a. <b>From you</b> is the distance to the enemy in its marked frame. Both characters see that same separation from opposite directions. The green <b>From you</b> distance determines when a character becomes translucent. The scenery keeps its bearing from a. The hologram selector only changes which location the maps show.</p>
+    <h3>Marks and holograms</h3>
+    <p>Enemies at least 1 m from the origin receive a mark at spawn. Each keeps its original direction. Contact within 0.75 m transfers that mark to an unmarked object for 3 seconds, unless its new projection would be within 1 m of you. An existing mark cannot be overwritten or refreshed. On expiry, continued contact can start a new mark.</p>
+    <p>Marked objects retain their own transparency rule, measured from the center <b>b</b>. A location hologram shows a wireframe copy of the bodies within 25 m of one enemy's frame center <b>Bᵢ</b>. Change frames to inspect the five locations. The mint outline in outer space is your position in that frame.</p>
+    <h3>Projection equations</h3>
+    <p>Let R = 25, b = (0, 0, 0), s be your local position and Qᵢ the enemy's position at spawn. A mark uses the bearing uᵢ of its original owner. An unmarked point at a has no bearing and is omitted.</p>
+    <div class="formula">uᵢ = unit(Qᵢ − a)<br>Unmarked &nbsp; c′ = (c − a) + R · unit(c − a)<br>Marked &nbsp; &nbsp; q′ = (q − a) + R · uᵢ<br>From you &nbsp; q′ − s<br>Center &nbsp; &nbsp; Bᵢ = a − R · uᵢ<br>Hologram &nbsp; h = q − Bᵢ<br>Enemy sees you at Bᵢ + s</div>
+    <p class="credit">Based on Ultimate 1 in 11Edetails4 and the 2D Spawned Space simulation. All changes stay in this session.</p>
+  </div>
+</dialog>
+<script>/* script */</script>
+<!-- licenses -->
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101217"><meta name="description" content="Explore the spawned space mechanic on two linked, interactive coordinate planes.">
+<title>Spawned Space · Mechanics Lab</title>
+<style>
+450;500;550;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#101217;--panel:#181b22;--line:#2b2f39;--muted:#979eae;--text:#eeede7;--green:#a7e8bd;--purple:#b7a0f4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px 'DM Sans',system-ui,sans-serif}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;color:var(--text);background:#232730;border:1px solid #3a3e48;border-radius:6px;padding:10px 14px;font-weight:550;transition:background .15s,border-color .15s}button:hover{background:#303540;border-color:#6b7282}button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--purple);outline-offset:3px}.topbar{height:69px;padding:0 4%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.brand{font:600 11px 'Space Grotesk',sans-serif;letter-spacing:1.5px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:14px}.brand-icon{font-size:24px;color:var(--purple)}.brand-divider{color:#606677;margin:0 5px}.text-button{background:none;border:0;padding:6px 0;color:#bbc0cc;font-size:12px}.text-button:hover{background:none;color:white;border:0}.text-button span{margin-left:10px;color:var(--purple)}main{max-width:1700px;margin:auto;padding:37px 4% 20px}.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:29px}.eyebrow{font:500 10px var(--mono);letter-spacing:1.8px;color:#b6a5df}.eyebrow span{color:#505764;padding:0 8px}h1{font:500 clamp(32px,3.4vw,49px) 'Space Grotesk',system-ui,sans-serif;letter-spacing:-2.2px;margin:12px 0 8px;line-height:1.15}h1>span{color:var(--purple)}.heading p{margin:0;color:#a3a9b7;font-size:13px}.heading-label{display:flex;align-items:center;gap:16px;color:#8b93a4;font:10px var(--mono);line-height:1.9;letter-spacing:1px}.heading-label strong{font-weight:400;color:#dddfe6;font-size:12px;letter-spacing:0}.tiny-orbit{font-size:46px;color:#7f719e}.toolbar{background:#1a1d25;border:1px solid var(--line);border-radius:8px;display:flex;justify-content:space-between;gap:12px;padding:12px 15px;margin-bottom:18px}.status{display:flex;align-items:center;gap:10px;font-size:12px}.status-light{height:6px;width:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px #a7e8bd30}.status-light.off{background:#e9b487;box-shadow:none}.toolbar-divider{height:16px;width:1px;background:#393e49;margin:0 9px}.mono{font:11px var(--mono);color:#a0a7b6}.actions{display:flex;gap:8px}.actions button{padding:8px 13px;font-size:12px}.actions .primary{background:var(--purple);color:#191329;border-color:var(--purple)}.actions .primary:hover{background:#c6b2ff}.actions .icon-button{font-size:20px;padding:0 10px}.planes{display:grid;grid-template-columns:1fr 1fr;gap:18px}.plane-card{background:#15181e;border:1px solid #30343e;border-radius:9px;overflow:hidden}.inner-card{border-color:#484056}.plane-heading{height:57px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 17px;background:#1a1d24}.plane-heading>div{display:flex;align-items:center;gap:10px}.plane-index{color:#828999;font:10px var(--mono)}h2{font:500 14px 'Space Grotesk',sans-serif;margin:0}.plane-tag{font:8px var(--mono);letter-spacing:.6px;color:#777f91;border:1px solid #343947;border-radius:3px;padding:4px 5px;margin-left:6px}.plane-readout{font:9px var(--mono);color:#858e9f}.canvas-wrap{height:clamp(320px,30.5vw,480px);min-height:320px;position:relative;background:#12151b}.canvas-wrap canvas{height:100%;width:100%;display:block;touch-action:none;cursor:crosshair}.canvas-corner{position:absolute;top:17px;left:17px;pointer-events:none;font:10px var(--mono);color:#7b8495;display:flex;gap:16px}.canvas-legend{position:absolute;bottom:16px;left:17px;display:flex;gap:7px;align-items:center;font-size:9px;color:#858e9f;pointer-events:none}.canvas-legend>span{margin:0 5px}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;vertical-align:middle;flex-shrink:0}.white{background:#d6dce9}.green{background:var(--green)}.coral{background:#eea083}.gray{background:#8992a3}.hollow{border:1px solid var(--purple);width:7px;height:7px}.transparent{background:#eea08344;border:1px solid #eea08388;width:7px;height:7px}.zoom{position:absolute;bottom:12px;right:12px;display:flex;border:1px solid #363c47;border-radius:5px;overflow:hidden}.zoom button{background:#1a1e27;padding:4px 9px;border:0;border-radius:0;font:11px var(--mono);height:26px}.zoom button+button{border-left:1px solid #363c47}.zoom button:hover{background:#343146}.plane-footer{border-top:1px solid #2b303a;display:flex;justify-content:space-between;gap:10px;padding:12px 16px;color:#848d9f;font-size:10px}.plane-footer b{font-weight:400}.mini-cursor{font-style:normal;color:#aaa2bb;padding-right:4px}.hintbar{display:flex;align-items:center;gap:12px;border:1px solid #343142;background:#1b1b29;padding:10px 15px;margin:15px 0 22px;border-radius:6px;color:#aaa7be;font-size:12px}.hintbar p{margin:0;flex:1;line-height:1.6}.hintbar strong{color:#d9c8fa;font-weight:500}.hint-icon{font-size:19px;color:var(--purple)}.hintbar button{background:none;border:0;font-size:11px;color:var(--purple);padding:3px 0 3px 14px;white-space:nowrap}.controls-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}.panel{background:#1a1d24;border:1px solid var(--line);border-radius:8px;padding:19px 20px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.panel h3{font:500 14px 'Space Grotesk',sans-serif;margin:0}.panel-note{font:8px var(--mono);letter-spacing:1px;color:#778192}.field-label{display:block;font-size:10px;color:#989faf;margin-bottom:7px}select{width:100%;background:#21252e;color:#dddfe7;border:1px solid #3a404b;border-radius:5px;padding:10px 12px;font-size:12px}select option{background:#21252e}.coordinate-fields{display:flex;gap:10px;margin-top:12px}.coordinate-fields label{display:flex;align-items:center;gap:10px;flex:1;width:40%;padding:9px 11px;background:#12161d;border:1px solid #333a46;border-radius:5px;font:11px var(--mono);color:#8d96a6}.coordinate-fields input{width:100%;min-width:20px;background:none;border:0;outline:none;color:#e9e7f0;font:12px var(--mono);padding:0;appearance:textfield}.coordinate-fields input::-webkit-inner-spin-button{appearance:none}.coordinate-fields label:focus-within{border-color:var(--purple)}.coordinate-fields label>span{color:#586273}.muted{color:#838d9e;font-size:10px;line-height:1.6;margin:10px 0 0}.panel-bottom{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}.small-button{font-size:10px;padding:7px 10px}.keyboard-tip{color:#616c7d;font-size:9px;margin-left:auto}.toggle-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:17px}.toggle-row input{appearance:none;width:27px;height:15px;border-radius:10px;background:#39404d;cursor:pointer;position:relative;margin:0}.toggle-row input:after{content:'';position:absolute;width:9px;height:9px;top:3px;left:3px;background:#9a9fac;border-radius:100%;transition:transform .15s}.toggle-row input:checked{background:#73618f}.toggle-row input:checked:after{background:#ded0ff;transform:translateX(12px)}.toggle-row.small{font-size:10px;color:#9ca4b5;margin:13px 0 0}.range-label{display:flex;justify-content:space-between;font-size:10px;color:#9ca4b5;margin:16px 0 7px}.range-label output{font:10px var(--mono);color:#d0c3e9}input[type=range]{height:3px;width:100%;accent-color:var(--purple);cursor:pointer;display:block;margin:12px 0}.entity-badge{font:10px var(--mono);color:#eea083;border:1px solid #6d5045;background:#3b2a251f;border-radius:3px;padding:4px 6px}.metric{display:flex;justify-content:space-between;gap:7px;font-size:10px;margin-bottom:13px}.metric>span{color:#949eaf}.metric strong{font:10px var(--mono);text-align:right;color:#d5d9e4;font-weight:400}.equation{background:#12161c;border:1px solid #2f3540;padding:11px;border-radius:5px;font:11px var(--mono);color:#b5a2da;margin-top:15px}.inspector .muted{font-size:9px}footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:24px 2px 4px;color:#737e91;font-size:10px}footer>span:first-child{display:flex;align-items:center;gap:8px}footer .dot:not(:first-child){margin-left:10px}.footer-source{font-size:9px;color:#596476}footer .text-button{font-size:10px}dialog{width:min(690px,calc(100vw - 28px));max-height:88vh;padding:0;border:1px solid #4d465d;border-radius:12px;background:#1a1d25;color:#d4d7e1;box-shadow:0 25px 100px #0009}dialog::backdrop{background:#07090dc9;backdrop-filter:blur(5px)}.dialog-heading{padding:24px 27px 20px;border-bottom:1px solid #343844;display:flex;justify-content:space-between;align-items:center}.dialog-heading h2{font-size:28px;margin:10px 0 0;letter-spacing:-1px}.dialog-heading button{padding:7px 10px}.dialog-content{padding:10px 27px 25px;font-size:12px;line-height:1.8}.dialog-content h3{color:#ece8f5;font:500 16px 'Space Grotesk',sans-serif;margin-top:24px}.formula-block{font:11px/2 var(--mono);background:#11151c;color:#c2addf;border:1px solid #343441;padding:15px;border-radius:7px;overflow:auto}.dialog-content ul{padding-left:19px}.dialog-content li{margin-bottom:9px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);padding:13px 19px;border:1px solid #696079;border-radius:8px;background:#292433;box-shadow:0 8px 35px #0008;color:#e4daef;font-size:12px;transition:transform .2s;z-index:10;max-width:90vw;pointer-events:none}#toast.show{transform:translateX(-50%) translateY(0)}#inactive-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;background:#171a23ed;border:1px solid #4a4057;border-radius:8px;padding:18px 25px;white-space:nowrap;pointer-events:none;font-family:'Space Grotesk',sans-serif}#inactive-overlay span{display:block;margin-top:8px;font:10px 'DM Sans',sans-serif;color:#a09bad}@media(min-width:1500px){main{padding-top:44px}.canvas-wrap{height:440px}}@media(max-width:1100px){.plane-tag{display:none}.controls-grid{gap:12px}.panel{padding:17px 14px}.keyboard-tip{display:none}.footer-source{display:none}.plane-footer{font-size:9px}.canvas-legend{font-size:8px}.heading-label{display:none}}@media(max-width:720px){.topbar{height:57px}.brand{font-size:9px;gap:8px}.brand-divider{margin:0 2px}.topbar>.text-button{font-size:10px}main{padding-top:25px}.heading{margin-bottom:23px}h1{letter-spacing:-1.5px}.heading p{font-size:11px;max-width:290px;line-height:1.6}.toolbar{flex-wrap:wrap;padding:12px;gap:13px}.status{width:100%}.actions{width:100%}.actions .primary{flex:1}.actions button{font-size:11px}.planes{grid-template-columns:1fr;gap:15px}.canvas-wrap{height:350px}.plane-heading{height:49px}.plane-tag{display:inline;font-size:7px}.plane-readout{font-size:8px}.controls-grid{grid-template-columns:1fr}.panel{padding:20px}.panel-title{margin-bottom:17px}.hintbar{font-size:11px;align-items:flex-start}.hintbar button{margin-top:4px}.canvas-legend{font-size:9px}.panel-bottom{margin-top:14px}.keyboard-tip{display:block}.metric{font-size:12px}.metric strong{font-size:11px}footer{flex-wrap:wrap;justify-content:center;padding-top:20px;gap:12px}.heading-label{display:none}.dialog-content{padding:10px 20px 20px}.dialog-heading{padding:20px}.formula-block{font-size:9px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./" aria-label="Spawned Space home"><span class="brand-icon">◉</span> FIELD NOTES <span class="brand-divider">/</span> MECHANICS LAB</a><button id="help" class="text-button">How it works <span>↗</span></button></header>
+<main>
+<section class="heading"><div><div class="eyebrow">ULTIMATE 01 <span>•</span> INTERACTIVE STUDY</div><h1>Spawned space<span>.</span></h1><p>One world. Two frames of reference. Move a dot to explore the connection.</p></div><div class="heading-label"><span class="tiny-orbit">◌</span><div>PLANAR SIMULATION<br><strong>R = 25 meters</strong></div></div></section>
+<section class="toolbar" aria-label="Simulation controls"><div class="status"><span id="status-light" class="status-light"></span><span id="status">Space active</span><span class="toolbar-divider"></span><span id="clock" class="mono">t = 0.0 s</span></div><div class="actions"><button id="pause" title="Pause or resume the simulation clock">Ⅱ <span>Pause</span></button><button id="spawn" class="primary">↻ <span>Re-spawn</span></button><button id="despawn">End space</button><button id="reset" class="icon-button" title="Reset all positions" aria-label="Reset all positions">⟲</button></div></section>
+<section class="planes">
+<article class="plane-card"><div class="plane-heading"><div><span class="plane-index">01</span><h2>Outer space</h2><span class="plane-tag">WORLD COORDINATES</span></div><span id="outer-readout" class="plane-readout">x 0.0 · y 0.0</span></div><div class="canvas-wrap"><canvas id="outer" tabindex="0" aria-label="Outer space plane. Drag enemy and object dots to change positions. Select a dot and use arrow keys for precise movement."></canvas><div class="canvas-corner">+y ↑ <span>+x →</span></div><div class="canvas-legend"><i class="dot white"></i> Spawn origin a <span>·</span><i class="dot hollow"></i> Enemy-frame center</div><div class="zoom"><button data-zoom="outer:-1" aria-label="Zoom out outer space">−</button><button data-fit="outer" title="Reset zoom">Fit</button><button data-zoom="outer:1" aria-label="Zoom in outer space">+</button></div></div><div class="plane-footer"><span><i class="mini-cursor">↖</i> Drag an enemy or object</span><span>1 grid square = <b id="outer-grid">10</b> m</span></div></article>
+<article class="plane-card inner-card"><div class="plane-heading"><div><span class="plane-index">02</span><h2>Spawned space</h2><span class="plane-tag">RELATIVE TO b</span></div><span id="inner-readout" class="plane-readout">x 0.0 · y 0.0</span></div><div class="canvas-wrap"><canvas id="inner" tabindex="0" aria-label="Spawned space plane. Drag the green character dot or projected enemy dots. Leaving the radius 25 meter circle ends the space."></canvas><div class="canvas-corner">+y ↑ <span>+x →</span></div><div class="canvas-legend"><i class="dot green"></i> You <span>·</span><i class="dot transparent"></i> Transparent mark</div><div class="zoom"><button data-zoom="inner:-1" aria-label="Zoom out spawned space">−</button><button data-fit="inner" title="Reset zoom">Fit</button><button data-zoom="inner:1" aria-label="Zoom in spawned space">+</button></div><div id="inactive-overlay" hidden>Space ended<span>Re-spawn to enter a new space.</span></div></div><div class="plane-footer"><span><i class="mini-cursor">↖</i> Drag yourself beyond the ring to exit</span><span>R = 25 m</span></div></article>
+</section>
+<div class="hintbar"><span class="hint-icon">↔</span><p id="hint">The <strong>orange line</strong> is straight in outer space and curved in the spawned view. Move yourself to change the relative vectors, or try the enemy demo.</p><button id="demo">Try it <span>↗</span></button></div>
+<section class="controls-grid">
+<article class="panel position-panel"><div class="panel-title"><h3>Positions</h3><span class="panel-note">DRAG OR EDIT</span></div><label for="entity" class="field-label">Selected dot</label><select id="entity"></select><div class="coordinate-fields"><label>X <input id="pos-x" type="number" step="0.5" min="-10000" max="10000" aria-label="Selected dot X coordinate"><span>m</span></label><label>Y <input id="pos-y" type="number" step="0.5" min="-10000" max="10000" aria-label="Selected dot Y coordinate"><span>m</span></label></div><p id="coordinate-context" class="muted">Outer-space coordinates</p><div class="panel-bottom"><button id="add-object" class="small-button">+ Add object</button><button id="remove-object" class="text-button" disabled>Remove</button><span class="keyboard-tip">Arrow keys to nudge</span></div></article>
+<article class="panel"><div class="panel-title"><h3>View & holograms</h3><span class="panel-note">PERSPECTIVE</span></div><div class="toggle-row"><label for="hologram">Show location hologram</label><input type="checkbox" role="switch" id="hologram" checked></div><label class="field-label" for="frame">Enemy reference frame</label><select id="frame"></select><div class="range-label"><label for="angle">Viewing direction</label><output id="angle-value">35°</output></div><input id="angle" type="range" min="0" max="359" value="35"><div class="toggle-row small"><label for="warped-grid">Show warped outer-space grid</label><input type="checkbox" id="warped-grid" checked></div><div class="toggle-row small"><label for="construction">Show geometry guides</label><input type="checkbox" id="construction" checked></div></article>
+<article class="panel inspector"><div class="panel-title"><h3>Live readout</h3><span id="selected-badge" class="entity-badge">E1</span></div><div class="metric"><span>Projection from b</span><strong id="projected">—</strong></div><div class="metric"><span>Relative to you, k</span><strong id="relative-position">—</strong></div><div class="metric"><span>Distance to b</span><strong id="distance">—</strong></div><div class="metric"><span>Visibility / mark</span><strong id="visibility">—</strong></div><div class="metric"><span>Distance to you</span><strong id="to-player">—</strong></div><div id="equation" class="equation">q′ = (Qf − a) + R · uᵢ</div><p id="inspector-note" class="muted">A mark keeps its initial direction, even as the enemy moves.</p></article>
+</section>
+<footer><span><i class="dot green"></i> Character <i class="dot coral"></i> Marked enemy <i class="dot gray"></i> Object</span><button id="rules" class="text-button">Rules, equations & assumptions <span>↗</span></button><span class="footer-source">Based on 11Edetails4 · Ultimate 1</span></footer>
+</main>
+<dialog id="help-dialog"><div class="dialog-heading"><div><div class="eyebrow">MECHANICS REFERENCE</div><h2>Inside the space.</h2></div><button id="close-help" aria-label="Close rules">✕</button></div><div class="dialog-content">
+<p>Drag any enemy or object in either plane. Drag the green character in spawned space. You can also select a dot, edit its X / Y coordinates, or use the arrow keys (Shift = 5 m). Scroll over a plane to zoom.</p>
+<h3>The two mappings</h3><p>The white cross <b>a</b> is the fixed spawn location in the world. The center <b>b</b> is (0, 0) inside the space. Its radius is 25 m. Every marked enemy stays in outer space; the right plane shows its apparent position.</p><div class="formula-block">Unmarked world point: c′ = (c − a) + R · unit(c − a)<br>Marked point: q′ = (q − a) + R · uᵢ<br>Character relative to marked point: r = s − q′<br>Enemy-frame center: Bᵢ = a − R · uᵢ<br>uᵢ = unit(Qᵢ − a), captured at spawn</div><p>These are your document’s equations with <b>b = (0, 0)</b>. A marked dot turns translucent when <b>|q′| &lt; R</b>, regardless of its distance from you. The hollow world center Bᵢ and the ghost character S′ = Bᵢ + s show how the selected marked enemy sees you.</p>
+<h3>How outer space curves</h3><p>Enable <b>Show warped outer-space grid</b> to map a regular world grid through the first equation. The orange line is the same straight world line, x − aₓ = 10 m, in both planes. Radial distances change from d to d + 25 m; directions from a are preserved. Most straight grid lines bend around the spawned disk, but radial lines stay straight. Every unmarked outer point maps outside the disk. The point c = a has no defined direction and is omitted.</p><p>For an observer at k inside the space, subtract <b>k − b</b> from every mapped position. Moving the green dot changes relative vectors and apparent directions from the character; it does not change the grid’s shape or which unmarked objects fall inside the viewing window. The live readout shows this vector. This is a coordinate deformation; the equation alone does not establish intrinsic physical curvature.</p><h3>Marks & time</h3><p>Spawning scans the five enemies. Marked enemies transfer their own mark to an unmarked object on contact, for 3 seconds. Existing marks are neither overwritten nor refreshed. Objects inherit the enemy’s initial direction. The character cannot be marked, and a new mark is blocked within 1 m of the character. Pause freezes timers while leaving position editing available.</p>
+<h3>Holograms & the viewing window</h3><p>Switch among the five enemy frames. The dotted world circle selects the radius-25 m location centered on Bᵢ. A hologram translates its contents into the spawned disk, preserving directions: <b>h = q − Bᵢ</b>. Hologram dots are outlines, not interactive objects. The green arc indicates the narrow viewing window. Its 24° angular range is evaluated from the fixed outer spawn origin <b>a</b>, using the current viewing direction, just as if the character were still at a. Turning off geometry guides hides unmarked projections outside that range. Moving the character within the spawned space does not change this visibility test; rotating the viewing direction does. An object’s apparent direction from the character can still change according to its relative-position formula. Marked enemies and marked objects remain visible in every direction.</p><p>With geometry guides enabled, a pale dashed copy of the window arc follows the character’s viewing ray to the ring. Its midpoint lies on the boundary, and its tangent there is perpendicular to the viewing direction. It keeps the window’s radius and 24° span. When the character lies on the center’s viewing axis, the two arcs overlap.</p>
+<h3>Rules & simulation assumptions</h3><ul><li>Positions are points on an unobstructed 2D plane. Contact uses a 0.75 m tolerance. No wall, attack, or damage mechanics are modeled.</li><li>The document does not specify the five hologram locations. This model uses one location centered on Bᵢ per enemy, with five enemies.</li><li>The 1 m exclusion uses the prospective mark’s projected distance to the character. Enemies within 1 m of a at spawn remain unmarked. Existing marks persist when approaching you.</li><li>Leaving the spawned space or ending it returns the character to the fixed outer-space spawn origin a. Re-spawning an active space first despawns it, returns the character to a, and creates the replacement at that same a. The new space re-centers the character, resets time and temporary marks, and captures all new Qᵢ. After returning, moving in outer space before spawning again establishes a new spawn origin.</li><li>The viewing window is 24° wide. Construction guides deliberately show projections outside the space for inspection.</li><li>At c = a the unmarked radial direction is undefined; that projection is omitted. Numeric positions are limited to ±10,000 m.</li></ul><p class="muted">Source: the “Ultimate 1” section in 11Edetails4.odt, with your clarified viewing-window and return-to-a rules. All changes stay in this browser session.</p>
+</div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module">
+/** Positions and vectors are plain { x, y } objects, in meters. */
+const add = (a, b) => ({ x: a.x + b.x, y: a.y + b.y });
+const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
+const scale = (v, factor) => ({ x: v.x * factor, y: v.y * factor });
+const length = v => Math.hypot(v.x, v.y);
+const distance = (a, b) => length(sub(a, b));
+
+/** A point at the origin has no defined bearing. */
+function unit(v) {
+  const magnitude = length(v);
+  return magnitude === 0 ? null : scale(v, 1 / magnitude);
+}
+
+/** General outer point c, represented relative to spawned-space center b. */
+function outerProjection(c, a, radius) {
+  const relative = sub(c, a);
+  const bearing = unit(relative);
+  return bearing === null ? null : add(relative, scale(bearing, radius));
+}
+
+/** Marked q uses its owner's spawn-time Qi, including inherited object marks. */
+function markedProjection(q, a, initial, radius) {
+  const bearing = unit(sub(initial, a));
+  return bearing === null ? null : add(sub(q, a), scale(bearing, radius));
+}
+
+/** Outer-world position of b in the marked enemy's fixed coordinate frame. */
+function enemyCenter(a, initial, radius) {
+  const bearing = unit(sub(initial, a));
+  return bearing === null ? null : sub(a, scale(bearing, radius));
+}
+
+/** Character position in outer coordinates as seen by this marked enemy. */
+function characterFromEnemy(s, a, initial, radius) {
+  const center = enemyCenter(a, initial, radius);
+  return center === null ? null : add(center, s);
+}
+
+/** Transparency is measured from b, with a strict radius boundary. */
+function isTransparent(projected, radius) {
+  return projected !== null && length(projected) < radius;
+}
+
+/** Invert the general radial mapping; interior points have no outer preimage. */
+function inverseOuter(projected, a, radius) {
+  const magnitude = length(projected);
+  if (magnitude < radius || magnitude === 0) return null;
+  return add(a, scale(projected, (magnitude - radius) / magnitude));
+}
+
+/** The outer viewing window is anchored at a, independent of the observer k. */
+function isWithinViewingWindow(position, origin, viewDegrees, halfWindowDegrees = 12) {
+  const relative = sub(position, origin);
+  if (length(relative) === 0) return false;
+  const difference = Math.atan2(relative.y, relative.x) - viewDegrees * Math.PI / 180;
+  const wrapped = Math.atan2(Math.sin(difference), Math.cos(difference));
+  return Math.abs(wrapped) <= halfWindowDegrees * Math.PI / 180 + 1e-12;
+}
+
+/** Translate a copy of the window arc to the character's forward boundary hit. */
+function viewWindowGuideArc(character, radius, viewDegrees) {
+  const angle = viewDegrees * Math.PI / 180;
+  const direction = {x: Math.cos(angle), y: Math.sin(angle)};
+  const along = character.x * direction.x + character.y * direction.y;
+  const squaredDistance = character.x ** 2 + character.y ** 2;
+  const travel = -along + Math.sqrt(Math.max(0, along ** 2 + radius ** 2 - squaredDistance));
+  const midpoint = add(character, scale(direction, travel));
+  return {midpoint, center: sub(midpoint, scale(direction, radius))};
+}
+
+const COLORS=['#efa17f','#bd9df1','#82b5e8','#e5c678','#dc92b1'];
+function createState(){
+ const s={R:25,a:{x:0,y:0},player:{x:0,y:0},worldPlayer:{x:0,y:0},time:0,active:false,running:true,selected:'e1',frame:'e1',angle:35,hologram:true,guides:true,warpedGrid:true,nextObject:4,entities:[
+ ...[[14,9],[-19,14],[-13,-19],[21,-13],[1,24]].map(([x,y],i)=>({id:'e'+(i+1),label:'E'+(i+1),type:'enemy',pos:{x,y},initial:null,marked:false,color:COLORS[i]})),
+ ...[[20,14],[-29,-8],[8,-12]].map(([x,y],i)=>({id:'o'+(i+1),label:'O'+(i+1),type:'object',pos:{x,y},mark:null,color:'#8e98a9'}))]};
+ spawn(s);return s;
+}
+function getEntity(s,id){return s.entities.find(e=>e.id===id);}
+function ownerFor(s,e){return e.type==='enemy'?(e.marked?e:null):(e.mark?getEntity(s,e.mark.owner):null);}
+function projection(s,e){if(!s.active)return null;const owner=ownerFor(s,e);return owner?markedProjection(e.pos,s.a,owner.initial,s.R):outerProjection(e.pos,s.a,s.R);}
+function isEntityVisible(s,e){return s.active&&(s.guides||!!ownerFor(s,e)||isWithinViewingWindow(e.pos,s.a,s.angle));}
+function spawn(s){
+ if(s.active)endSpace(s);
+ s.a={...s.worldPlayer};
+ s.active=true;s.time=0;s.player={x:0,y:0};
+ for(const e of s.entities){if(e.type==='enemy'){e.initial={...e.pos};e.marked=distance(e.pos,s.a)>=1;}else e.mark=null;}
+ updateContacts(s);
+}
+function endSpace(s){if(!s.active)return;s.worldPlayer={...s.a};s.active=false;for(const e of s.entities){if(e.type==='enemy')e.marked=false;else e.mark=null;}}
+function moveEntity(s,id,pos){
+ if(!Number.isFinite(pos.x)||!Number.isFinite(pos.y))return false;
+ pos={x:Math.max(-10000,Math.min(10000,pos.x)),y:Math.max(-10000,Math.min(10000,pos.y))};
+ if(id==='player'){if(s.active){s.player=pos;if(length(pos)>s.R){endSpace(s);return true;}}else s.worldPlayer=pos;}
+ else{const e=getEntity(s,id);if(e)e.pos=pos;}
+ updateContacts(s);return false;
+}
+function updateContacts(s){
+ if(!s.active)return;
+ for(const e of s.entities)if(e.type==='object'&&e.mark&&e.mark.expires<=s.time)e.mark=null;
+ for(const object of s.entities.filter(e=>e.type==='object'&&!e.mark)){
+  for(const enemy of s.entities.filter(e=>e.type==='enemy'&&e.marked)){
+   if(distance(object.pos,enemy.pos)>.75)continue;
+   const candidate=markedProjection(object.pos,s.a,enemy.initial,s.R);
+   if(!candidate||distance(candidate,s.player)<1)continue;
+   object.mark={owner:enemy.id,expires:s.time+3};break;
+  }
+ }
+}
+function advance(s,dt){if(!s.active||!s.running)return;s.time+=Math.max(0,dt);updateContacts(s);}
+function addObject(s){const n=s.nextObject++;const e={id:'o'+n,label:'O'+n,type:'object',pos:add(s.a,{x:Math.round(Math.cos(n*2.4)*18),y:Math.round(Math.sin(n*2.4)*18)}),mark:null,color:'#8e98a9'};s.entities.push(e);s.selected=e.id;return e;}
+function currentPosition(s){return s.selected==='player'?(s.active?s.player:s.worldPlayer):getEntity(s,s.selected)?.pos;}
+function frameCenter(s){const e=getEntity(s,s.frame);return s.active&&e?.marked?enemyCenter(s.a,e.initial,s.R):null;}
+
+const $=id=>document.getElementById(id);
+let state=createState(),toastTimer,demoMotion=null,lastTime=performance.now(),lastUI=0;
+const views={outer:{canvas:$('outer'),extent:59,w:0,h:0},inner:{canvas:$('inner'),extent:66,w:0,h:0}};
+const fmt=n=>(Math.abs(n)<.05?0:n).toFixed(1),pair=p=>p?`(${fmt(p.x)}, ${fmt(p.y)}) m`:'—';
+function toast(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4000);}
+function options(){
+ $('entity').replaceChildren(new Option('S · You'+(state.active?' (spawned space)':' (outer space)'),'player'),...state.entities.map(e=>new Option(`${e.label} · ${e.type==='enemy'?'Enemy':'Object'}`,e.id)));
+ $('entity').value=state.selected;
+ $('frame').replaceChildren(...state.entities.filter(e=>e.type==='enemy').map(e=>new Option(`${e.label} · Location ${e.label.slice(1)}${e.marked?'':' (unmarked)'}`,e.id)));
+ $('frame').value=state.frame;
+}
+function syncInputs(){const p=currentPosition(state);if(!p)return;for(const [id,key]of [['pos-x','x'],['pos-y','y']])if(document.activeElement!==$(id))$(id).value=fmt(p[key]);}
+function updateUI(){
+ $('clock').textContent=`t = ${state.time.toFixed(1)} s`;
+ $('status').textContent=state.active?(state.running?'Space active':'Time paused'):'Space ended';
+ $('status-light').classList.toggle('off',!state.active||!state.running);
+ $('pause').innerHTML=state.running?'Ⅱ <span>Pause</span>':'▷ <span>Resume</span>';
+ $('spawn').innerHTML=state.active?'↻ <span>Re-spawn</span>':'◉ <span>Spawn space</span>';
+ $('despawn').disabled=!state.active;$('pause').disabled=!state.active;
+ $('inactive-overlay').hidden=state.active;
+ $('coordinate-context').textContent=state.selected==='player'&&state.active?'Spawned-space coordinates, relative to b':'Outer-space coordinates';
+ $('remove-object').disabled=getEntity(state,state.selected)?.type!=='object';
+ const e=getEntity(state,state.selected),p=e?projection(state,e):(state.active?state.player:null),owner=e?ownerFor(state,e):null;
+ $('selected-badge').textContent=e?.label||'S';$('selected-badge').style.color=owner?.color||e?.color||'#a7e8bd';
+ $('projected').textContent=pair(p);$('relative-position').textContent=p?pair(sub(p,state.player)):'—';$('distance').textContent=p?fmt(length(p))+' m':'—';
+ $('to-player').textContent=p?fmt(distance(p,state.player))+' m':'—';
+ const translucent=p&&owner&&isTransparent(p,state.R);
+ let visibility=!state.active?'Inactive':!e?'Inside space':owner?(translucent?'Transparent':'Solid'):'Unmarked';
+ if(e?.mark)visibility+=` · ${Math.max(0,e.mark.expires-state.time).toFixed(1)} s`;
+ $('visibility').textContent=visibility;$('visibility').style.color=translucent?'#d2b8f9':owner?'#a7e8bd':'#a1aabd';
+ $('equation').textContent=!e?'s = Sf − b':owner?'q′ = (Qf − a) + R · uᵢ':'c′ = (c − a) + R · unit(c − a)';
+ $('inspector-note').textContent=!e?'Only you enter this space. Crossing the ring ends it.':e.mark?`Carries ${owner?.label}’s mark. Already-marked objects do not refresh on contact.`:owner?'A mark keeps its initial direction, even as the enemy moves.':'Only marked enemies and objects can directly interact with you.';
+ $('warped-grid').disabled=!state.active;$('frame').disabled=!state.active;$('hologram').disabled=!state.active;
+ syncInputs();
+}
+function select(id){state.selected=id;$('entity').value=id;syncInputs();updateUI();}
+function moved(id,p){const ended=moveEntity(state,id,p);if(ended){demoMotion=null;options();toast('You left the 25 m radius and returned to a in outer space.');}syncInputs();updateUI();}
+function center(name){return name==='outer'?state.a:{x:0,y:0};}
+function screen(name,p){const v=views[name],c=center(name);return{x:v.w/2+(p.x-c.x)*v.scale,y:v.h/2-(p.y-c.y)*v.scale};}
+function world(name,p){const v=views[name],c=center(name);return{x:c.x+(p.x-v.w/2)/v.scale,y:c.y-(p.y-v.h/2)/v.scale};}
+function resize(){for(const v of Object.values(views)){const r=v.canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);v.w=r.width;v.h=r.height;v.canvas.width=Math.round(r.width*dpr);v.canvas.height=Math.round(r.height*dpr);v.ctx=v.canvas.getContext('2d');v.ctx.setTransform(dpr,0,0,dpr,0,0);v.scale=Math.min(v.w,v.h)/(v.extent*2);}}
+function circle(ctx,p,r,fill,stroke,width=1,dash=[]){ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}}
+function line(ctx,a,b,color,dash=[],width=1){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}
+function label(ctx,text,p,color='#929bad',dx=12,dy=-11){ctx.font='10px ui-monospace, monospace';ctx.fillStyle=color;ctx.fillText(text,p.x+dx,p.y+dy);}
+function cross(ctx,p,color){line(ctx,{x:p.x-5,y:p.y},{x:p.x+5,y:p.y},color);line(ctx,{x:p.x,y:p.y-5},{x:p.x,y:p.y+5},color);}
+function grid(name){const v=views[name],ctx=v.ctx,c=center(name),step=v.extent>250?100:v.extent>100?50:10;ctx.clearRect(0,0,v.w,v.h);ctx.fillStyle='#12151b';ctx.fillRect(0,0,v.w,v.h);const min=world(name,{x:0,y:v.h}),max=world(name,{x:v.w,y:0});const clipInner=name==='inner'&&state.active&&state.warpedGrid;ctx.save();if(clipInner){const origin=screen(name,{x:0,y:0});ctx.beginPath();ctx.arc(origin.x,origin.y,state.R*v.scale,0,Math.PI*2);ctx.clip();}
+ for(let x=Math.ceil(min.x/step)*step;x<=max.x;x+=step){const p=screen(name,{x,y:c.y});line(ctx,{x:p.x,y:0},{x:p.x,y:v.h},Math.abs(x-c.x)<.01?'#303641':'#232832');if(x!==c.x&&p.x>20&&p.x<v.w-30)label(ctx,String(x),p,'#515d70',3,13);}
+ for(let y=Math.ceil(min.y/step)*step;y<=max.y;y+=step){const p=screen(name,{x:c.x,y});line(ctx,{x:0,y:p.y},{x:v.w,y:p.y},Math.abs(y-c.y)<.01?'#303641':'#232832');if(y!==c.y&&p.y>40&&p.y<v.h-35)label(ctx,String(y),p,'#515d70',6,3);}
+ ctx.restore();if(name==='outer')$('outer-grid').textContent=step;
+}
+function dot(name,p,e,settings={}){if(!p)return;const v=views[name],ctx=v.ctx,pt=screen(name,p),selected=state.selected===e.id,color=settings.color||e.color,trans=settings.transparent;ctx.save();if(trans)ctx.globalAlpha=.36;
+ if(selected)circle(ctx,pt,13,color+'13',color+'70');
+ circle(ctx,pt,settings.radius||5,settings.hollow?null:color,color,settings.hollow?1.4:1);
+ if(e.type==='enemy'&&e.marked)circle(ctx,pt,8,null,color+'77');
+ if(e.mark){const remaining=Math.max(0,(e.mark.expires-state.time)/3);ctx.beginPath();ctx.arc(pt.x,pt.y,9,-Math.PI/2,-Math.PI/2+Math.PI*2*remaining);ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();}
+ ctx.restore();if(!settings.noLabel)label(ctx,e.label+(trans?' ◌':''),pt,trans?color+'99':color,11,-10);
+}
+
+// Map source Cartesian lines through the general outer-space equation.
+// Paths are cached because moving k changes only the relative vectors.
+function drawWarpedGrid(){
+ const v=views.inner,ctx=v.ctx,key=[v.w,v.h,v.extent,state.R].join(',');
+ if(v.warpKey!==key){
+  v.warpKey=key;v.warpMinor=new Path2D();v.warpAxes=new Path2D();v.warpHighlight=new Path2D();
+  const span=Math.ceil(Math.max(v.w,v.h)/(2*v.scale)/10)*10+10;
+  function append(path,fixed,vertical){
+   const ranges=fixed===0?[[-span,-.001],[.001,span]]:[[-span,span]];
+   for(const [start,end]of ranges){let first=true;const steps=Math.ceil((end-start)/.5);
+    for(let i=0;i<=steps;i++){const t=start+(end-start)*i/steps,source=vertical?{x:fixed,y:t}:{x:t,y:fixed};
+     const q=outerProjection(source,{x:0,y:0},state.R);if(!q){first=true;continue;}const p=screen('inner',q);
+     if(first){path.moveTo(p.x,p.y);first=false;}else path.lineTo(p.x,p.y);
+    }
+   }
+  }
+  for(let fixed=-span;fixed<=span;fixed+=10){append(fixed===0?v.warpAxes:v.warpMinor,fixed,true);append(fixed===0?v.warpAxes:v.warpMinor,fixed,false);}
+  append(v.warpHighlight,10,true);
+ }
+ ctx.lineWidth=1;ctx.strokeStyle='#a591d24d';ctx.stroke(v.warpMinor);ctx.strokeStyle='#aa95cf88';ctx.stroke(v.warpAxes);
+ ctx.strokeStyle='#e9b074bb';ctx.lineWidth=1.8;ctx.stroke(v.warpHighlight);
+ if(state.guides){const p=screen('inner',{x:state.R+10,y:0});label(ctx,'x − aₓ = 10 m',p,'#dcb285',8,17);}
+}
+
+function drawOuter(){grid('outer');const v=views.outer,ctx=v.ctx,a=screen('outer',state.a),b=frameCenter(state),frame=getEntity(state,state.frame);
+ if(state.active&&state.warpedGrid){const x=screen('outer',{x:state.a.x+10,y:state.a.y}).x;line(ctx,{x,y:0},{x,y:v.h},'#e9b074aa',[],1.8);if(state.guides)label(ctx,'x − aₓ = 10 m',{x,y:v.h-51},'#dcb285',8,0);}
+ if(state.active&&b){const pb=screen('outer',b);if(state.hologram){circle(ctx,pb,state.R*v.scale,frame.color+'06',frame.color+'36',1,[4,5]);label(ctx,'HOLOGRAM '+frame.label,{x:pb.x-state.R*v.scale,y:pb.y},frame.color+'88',3,0);}
+ if(state.guides){line(ctx,a,pb,frame.color+'65',[4,5]);circle(ctx,pb,5,null,frame.color,1.2);label(ctx,'B'+frame.label.slice(1),pb,frame.color,-17,18);
+ const sp=characterFromEnemy(state.player,state.a,frame.initial,state.R);dot('outer',sp,{id:'ghost',label:'S′',color:'#a7e8bd'},{hollow:true,radius:6});
+ const q=screen('outer',frame.pos);line(ctx,pb,q,frame.color+'32',[3,4]);const initial=screen('outer',frame.initial);cross(ctx,initial,frame.color+'66');label(ctx,frame.label+' initial',initial,frame.color+'66',9,15);line(ctx,initial,q,frame.color+'50',[3,5]);}}
+ cross(ctx,a,'#b7bfce');label(ctx,'a',a,'#d3d8e1',-14,-12);
+ const aim={x:state.a.x+8*Math.cos(state.angle*Math.PI/180),y:state.a.y+8*Math.sin(state.angle*Math.PI/180)};if(state.active&&state.guides)line(ctx,a,screen('outer',aim),'#a7e8bd55');
+ for(const e of state.entities){const owner=ownerFor(state,e);dot('outer',e.pos,e,{color:owner?.color||e.color});}
+ if(!state.active)dot('outer',state.worldPlayer,{id:'player',label:'YOU',color:'#a7e8bd'},{radius:6});
+}
+function drawInner(){grid('inner');const v=views.inner,ctx=v.ctx,zero=screen('inner',{x:0,y:0}),rr=state.R*v.scale;
+ if(state.active&&state.warpedGrid)drawWarpedGrid();
+ circle(ctx,zero,rr,'#242331',state.active?'#8d77b1':'#50465d',1.2);
+ // A subtle moonlit disk, with its center and boundary visible under the dots.
+ circle(ctx,zero,rr*.5,null,'#4d455933',1,[2,5]);
+ cross(ctx,zero,'#7a718a');label(ctx,'b',zero,'#b8abc9',-14,18);label(ctx,'R 25 m',{x:zero.x,y:zero.y-rr},'#a996bf',8,-9);
+ if(!state.active)return;
+ const theta=-state.angle*Math.PI/180,halfWindow=12*Math.PI/180;
+ ctx.beginPath();ctx.arc(zero.x,zero.y,rr,theta-halfWindow,theta+halfWindow);ctx.strokeStyle='#a7e8bd';ctx.lineWidth=3;ctx.stroke();
+ const playerPt=screen('inner',state.player),end={x:zero.x+rr*Math.cos(theta),y:zero.y+rr*Math.sin(theta)};
+ if(state.guides){
+  line(ctx,zero,end,'#a7e8bd4d',[3,5]);line(ctx,zero,{x:zero.x+rr,y:zero.y},'#8c75994d',[2,5]);
+  const guide=viewWindowGuideArc(state.player,state.R,state.angle),arcCenter=screen('inner',guide.center);
+  ctx.save();ctx.beginPath();ctx.arc(arcCenter.x,arcCenter.y,rr,theta-halfWindow,theta+halfWindow);
+  ctx.strokeStyle='#ddffe8';ctx.lineWidth=1.8;ctx.setLineDash([4,4]);ctx.stroke();ctx.restore();
+ }
+ const b=frameCenter(state),frame=getEntity(state,state.frame);
+ if(state.hologram&&b){ctx.save();ctx.beginPath();ctx.arc(zero.x,zero.y,rr-1,0,Math.PI*2);ctx.clip();for(const e of state.entities){const p=sub(e.pos,b);if(length(p)<=state.R){const pt=screen('inner',p);circle(ctx,pt,4,null,frame.color+'66',1);label(ctx,'h·'+e.label,pt,frame.color+'70',8,14);}}ctx.restore();}
+ const selected=getEntity(state,state.selected),selectedP=selected?projection(state,selected):null;
+ if(selectedP&&state.guides)line(ctx,playerPt,screen('inner',selectedP),(ownerFor(state,selected)?.color||'#8b96ab')+'55',[4,5]);
+ for(const e of state.entities){const p=projection(state,e);if(!p||!isEntityVisible(state,e))continue;const owner=ownerFor(state,e);dot('inner',p,e,{color:owner?.color||'#748094',transparent:!!owner&&isTransparent(p,state.R),hollow:!owner});}
+ dot('inner',state.player,{id:'player',label:'YOU',color:'#a7e8bd'},{radius:6});
+ const head={x:playerPt.x+13*Math.cos(theta),y:playerPt.y+13*Math.sin(theta)};line(ctx,playerPt,head,'#a7e8bd',[],2);
+}
+function hit(name,p){let candidates=[];if(name==='inner'){if(!state.active)return null;candidates=[{id:'player',pos:state.player},...state.entities.filter(e=>isEntityVisible(state,e)).map(e=>({id:e.id,pos:projection(state,e)}))];}else{candidates=[...state.entities.map(e=>({id:e.id,pos:e.pos})),...(!state.active?[{id:'player',pos:state.worldPlayer}]:[])];}
+ let closest=null,best=18;for(const e of candidates){if(!e.pos)continue;const q=screen(name,e.pos),d=Math.hypot(q.x-p.x,q.y-p.y);if(d<best){closest=e;best=d;}}return closest;
+}
+for(const [name,v]of Object.entries(views)){
+ let dragging=null;
+ const coords=e=>{const r=v.canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+ v.canvas.addEventListener('pointerdown',e=>{const p=coords(e),item=hit(name,p);if(!item)return;demoMotion=null;select(item.id);dragging={id:item.id,offset:sub(item.pos,world(name,p))};v.canvas.setPointerCapture(e.pointerId);v.canvas.focus();v.canvas.style.cursor='grabbing';e.preventDefault();});
+ v.canvas.addEventListener('pointermove',e=>{const p=coords(e),q=world(name,p);$(name+'-readout').textContent=`x ${fmt(q.x)} · y ${fmt(q.y)}`;
+ if(!dragging){v.canvas.style.cursor=hit(name,p)?'grab':'crosshair';return;}
+ let target=add(q,dragging.offset);if(name==='inner'&&dragging.id!=='player'){const ent=getEntity(state,dragging.id),owner=ownerFor(state,ent);if(owner){const initialDir=unit(sub(owner.initial,state.a));target=add(state.a,sub(target,scale(initialDir,state.R)));}else{target=inverseOuter(target,state.a,state.R);if(!target)return;}}
+ moved(dragging.id,target);if(!state.active&&name==='inner'){dragging=null;v.canvas.style.cursor='crosshair';}
+ });
+ const finish=()=>{dragging=null;v.canvas.style.cursor='grab';};v.canvas.addEventListener('pointerup',finish);v.canvas.addEventListener('pointercancel',finish);v.canvas.addEventListener('lostpointercapture',finish);
+ v.canvas.addEventListener('wheel',e=>{e.preventDefault();v.extent=Math.max(30,Math.min(500,v.extent*(e.deltaY>0?1.1:.9)));resize();},{passive:false});
+ v.canvas.addEventListener('keydown',e=>{const steps={ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},ArrowUp:{x:0,y:1},ArrowDown:{x:0,y:-1}};if(!steps[e.key])return;e.preventDefault();demoMotion=null;moved(state.selected,add(currentPosition(state),scale(steps[e.key],e.shiftKey?5:1)));});
+}
+$('entity').addEventListener('change',e=>select(e.target.value));
+for(const [id,key]of [['pos-x','x'],['pos-y','y']])$(id).addEventListener('change',e=>{const val=e.target.valueAsNumber;if(!Number.isFinite(val)){syncInputs();return;}demoMotion=null;moved(state.selected,{...currentPosition(state),[key]:val});e.target.value=fmt(currentPosition(state)[key]);});
+$('frame').addEventListener('change',e=>{state.frame=e.target.value;});$('hologram').addEventListener('change',e=>state.hologram=e.target.checked);$('construction').addEventListener('change',e=>state.guides=e.target.checked);$('warped-grid').addEventListener('change',e=>state.warpedGrid=e.target.checked);
+$('angle').addEventListener('input',e=>{state.angle=Number(e.target.value);$('angle-value').value=state.angle+'°';});
+$('pause').addEventListener('click',()=>{state.running=!state.running;updateUI();});
+$('spawn').addEventListener('click',()=>{demoMotion=null;spawn(state);options();updateUI();toast('Space spawned. Initial enemy positions and time reset.');});
+$('despawn').addEventListener('click',()=>{demoMotion=null;endSpace(state);options();updateUI();toast('Space ended. You returned to a. Move in outer space to choose a new spawn origin.');});
+$('reset').addEventListener('click',()=>{state=createState();demoMotion=null;views.outer.extent=59;views.inner.extent=66;$('angle').value=35;$('angle-value').value='35°';$('hologram').checked=true;$('construction').checked=true;$('warped-grid').checked=true;options();resize();updateUI();toast('All positions restored.');});
+$('add-object').addEventListener('click',()=>{if(state.entities.filter(e=>e.type==='object').length>=20){toast('This plane supports up to 20 objects.');return;}addObject(state);options();updateUI();});
+$('remove-object').addEventListener('click',()=>{const e=getEntity(state,state.selected);if(e?.type!=='object')return;state.entities=state.entities.filter(x=>x!==e);state.selected='e1';options();updateUI();});
+$('demo').addEventListener('click',()=>{if(!state.active)spawn(state);const e=state.entities.find(e=>e.type==='enemy'&&e.marked);if(!e){toast('Re-spawn away from the enemies to create a marked frame.');return;}state.running=true;state.frame=e.id;state.hologram=true;$('hologram').checked=true;select(e.id);$('frame').value=e.id;const target=add(frameCenter(state),{x:8,y:4});demoMotion={id:e.id,start:{...e.pos},target,elapsed:0};toast('Moving '+e.label+' toward its frame center. Watch it enter the spawned ring.');});
+for(const button of document.querySelectorAll('[data-zoom]'))button.addEventListener('click',()=>{const [name,dir]=button.dataset.zoom.split(':');views[name].extent=Math.max(30,Math.min(500,views[name].extent*(Number(dir)>0?.8:1.25)));resize();});
+for(const button of document.querySelectorAll('[data-fit]'))button.addEventListener('click',()=>{const name=button.dataset.fit;views[name].extent=name==='outer'?59:66;resize();});
+function showHelp(){$('help-dialog').showModal();}for(const id of ['help','rules'])$(id).addEventListener('click',showHelp);$('close-help').addEventListener('click',()=>$('help-dialog').close());$('help-dialog').addEventListener('click',e=>{if(e.target===$('help-dialog')){const r=$('help-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('help-dialog').close();}});
+window.addEventListener('resize',resize);new ResizeObserver(resize).observe(document.querySelector('.planes'));
+function animate(now){const dt=Math.min((now-lastTime)/1000,.1);lastTime=now;advance(state,dt);
+ if(demoMotion&&state.running&&state.active){demoMotion.elapsed+=dt;const t=Math.min(demoMotion.elapsed/2.7,1),ease=t*t*(3-2*t);moveEntity(state,demoMotion.id,add(demoMotion.start,scale(sub(demoMotion.target,demoMotion.start),ease)));if(t>=1)demoMotion=null;}
+ drawOuter();drawInner();if(now-lastUI>100){updateUI();lastUI=now;}requestAnimationFrame(animate);}
+options();resize();updateUI();requestAnimationFrame(animate);
+
+</script>
+</body>
+</html>
